@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bizi Cerita</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #997143;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: hwb(31 2% 81%);
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding: 0;
+      margin: 0.5rem 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    .cart-icon {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    main {
+      padding: 1rem;
+    }
+
+    section {
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background-color: #bc9e8b;
+      border-radius: 10px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .product {
+      border: 1px solid #bc9e8b;
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .product img {
+      width: 100%;
+      max-width: 220px;
+      border-radius: 10px;
+    }
+
+    .price {
+      color: white;
+      font-weight: bold;
+    }
+
+    .product button {
+      color: lch(17.72% 44.59 292.01);
+      color: hwb(31 2% 81%);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      border: 1px solid #bc9e8b;
+      padding: 10px;
+      text-align: center;
+    }
+
+    footer {
+      background-color: hwb(31 2% 81%);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Bizi Cerita</h1>
+    <nav>
+      <ul>
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#produk">Produk</a></li>
+        <li><a href="#keranjang">Keranjang</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+      <div class="cart-icon"></div>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="beranda">
+      <h2>Selamat Datang di Bizi Cerita</h2>
+      <p>Brewing Stories, Warming Hearts💫</p>
+    </section>
+
+    <section id="produk">
+      <h2>Produk Kami</h2>
+      <div class="product-list"> 
+        <div class="product">
+          <img src="image/arabica ekslusif.jpeg" alt="Arabica Eksklusif">
+          <h3>BC Arabica Eksklusif</h3>
+          <h3>500gram</h3>
+          <p>Kopi arabika premium dengan profil rasa kompleks: floral, cokelat, dan sedikit fruity. Cocok untuk metode seduh manual seperti V60 dan Chemex. Kemasannya mewah, rasa pun istimewa.</p>
+          <p class="price"> Rp 189.000</p>
+          <button onclick="tambahKeKeranjang('BC Arabica Eksklusif', 189000)">Tambah ke Keranjang</button>
+        </div>
+        <div class="product">
+          <img src="image/kopi hitam malam.jpeg" alt="Kopi Hitam Malam">
+          <h3>BC Kopi Hitam Malam</h3>
+          <h3>500gram</h3>
+          <p>Rasakan kedalaman rasa dari biji kopi robusta pilihan dengan aroma pahit yang intens dan aftertaste yang kuat. Cocok untuk Anda yang menyukai kopi pekat, tanpa kompromi.</p>
+          <p class="price"> Rp 190.000</p>
+          <button onclick="tambahKeKeranjang('BC Kopi Hitam Malam', 190000)">Tambah ke Keranjang</button>
+        </div>
+        <div class="product">
+          <img src="image/kopi organik nusantara.jpeg" alr="Kopi Organik Nusantara">
+          <h3>BC Kopi Organik Nusantara</h3>
+          <h3>500gram</h3>
+          <p>Dibuat dari biji kopi organik yang ditanam tanpa bahan kimia di dataran tinggi Nusantara. Cita rasa bersih, lembut, dan aromatik. Pilihan ideal untuk penikmat kopi sehat.</p>
+          <p class="price"> Rp 165.000</p>
+          <button onclick="tambahKeKeranjang('BC Kopi Organik Nusantara', 165000)">Tambah ke Keranjang</button>
+        </div>
+        <div class="product">
+          <img src="image/kopi pagi cerah.jpeg" alt="Kopi Pagi Cerah">
+          <h3>BC Kopi Pagi Cerah</h3>
+          <h3>500gram</h3>
+          <p>Kopi arabika dengan cita rasa ringan dan sedikit asam, cocok untuk menemani pagi yang hangat. Disajikan dalam kemasan ramah lingkungan dengan jendela transparan agar Anda bisa melihat kualitasnya.</p>
+          <p class="price"> Rp 170.000</p>
+          <button onclick="tambahKeKeranjang('BC Kopi Pagi Cerah', 170000)">Tambah ke Keranjang</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="keranjang">
+      <h2>Keranjang Belanja</h2>
+      <table id="tabelKeranjang">
+        <thead>
+          <tr>
+            <th>Produk</th>
+            <th>Harga</th>
+            <th>Jumlah</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p><strong>Total Belanja: </strong>Rp <span id="totalBelanja">0</span></p>
+    </section>
+
+    <section id="kontak">
+      <h2>Hubungi Kami</h2>
+      <p>Email: bizicerita92@Gmail.com</p>
+      <p>WhatsApp: +62 895-2936-8372</p>
+      <p>Instagram: @bizicerita.id</p>
+    </section>
+
+    <section class="Metode Pembayaran">
+      <h2>Metode Pembayaran</h2>
+      <a href="ovo" class="ovo">ovo-bizicerita</a>
+      <a href="dana" class="dana">Dana-bizicerita</a>
+      <a href="seabank" class="seabank">SeaBank-bizicerita</a>
+    </section>
+
+
+    <section class="about">
+      <h2>Tentang Kami</h2>
+      <p>Bizi Cerita adalah brand kopi lokal yang mengangkat kekayaan rasa dan kisah dari setiap biji kopi nusantara. Kami bekerja langsung dengan petani pilihan untuk menghadirkan kopi berkualitas tinggi yang diproses secara etis dan berkelanjutan. Setiap produk kami dirancang untuk menemani berbagai momen, karena kami percaya bahwa setiap cangkir kopi menyimpan cerita tentang pagi yang penuh semangat, percakapan hangat, hingga malam yang penuh renungan.</p>
+       <p>"Bizi Cerita" karena setiap kopi punya kisahnya sendiri.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Bizi Cerita – Hengki Ramdani</p>
+  </footer>
+
+  <script>
+    const keranjang = [];
+
+    function tambahKeKeranjang(nama, harga) {
+      const item = keranjang.find(p => p.nama === nama);
+      if (item) {
+        item.jumlah += 1;
+        item.total += harga;
+      } else {
+        keranjang.push({ nama, harga, jumlah: 1, total: harga });
+      }
+      tampilkanKeranjang();
+    }
+
+    function tampilkanKeranjang() {
+      const tbody = document.querySelector('#tabelKeranjang tbody');
+      const totalEl = document.getElementById('totalBelanja');
+      tbody.innerHTML = '';
+      let total = 0;
+
+      keranjang.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${item.nama}</td>
+          <td>Rp${item.harga.toLocaleString()}</td>
+          <td>${item.jumlah}</td>
+          <td>Rp${item.total.toLocaleString()}</td>
+        `;
+        tbody.appendChild(tr);
+        total += item.total;
+      });
+
+      totalEl.textContent = total.toLocaleString();
+    }
+  </script>
+
+</body>
+</html>
